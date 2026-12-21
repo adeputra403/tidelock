@@ -4,41 +4,74 @@
 // shift strip, message line, tooltip, banner and toast.
 var TL = window.TL || (window.TL = {});
 
+// Pictorial inventory icons, drawn large enough to read at 768 px: a filled
+// shape per item (steel wrench, amber oil can, tan rope coil...), label below.
 TL.drawItemIcon = function (ctx, id, cx, cy) {
   ctx.save();
-  ctx.strokeStyle = TL.C.brassLight; ctx.fillStyle = TL.C.brassLight; ctx.lineWidth = 3;
   if (id === "wkey" || id === "windkey") {
-    TL.circle(ctx, cx - 8, cy, 7, null, TL.C.brassLight, 3);
-    ctx.beginPath(); ctx.moveTo(cx - 2, cy); ctx.lineTo(cx + 16, cy); ctx.stroke();
+    var kc = id === "windkey" ? TL.C.brassLight : "#b9c2cc";
+    TL.circle(ctx, cx - 13, cy, 8, null, kc, 4);
+    ctx.strokeStyle = kc; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 17, cy); ctx.stroke();
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(cx + 10, cy); ctx.lineTo(cx + 10, cy + 7);
-    ctx.moveTo(cx + 16, cy); ctx.lineTo(cx + 16, cy + 7);
+    ctx.moveTo(cx + 9, cy); ctx.lineTo(cx + 9, cy + 8);
+    ctx.moveTo(cx + 17, cy); ctx.lineTo(cx + 17, cy + 8);
     ctx.stroke();
-    if (id === "windkey") TL.circle(ctx, cx - 8, cy, 4, TL.C.red);
+    if (id === "windkey") TL.circle(ctx, cx - 13, cy, 4.5, TL.C.red, TL.C.ink, 1);
   } else if (id === "wrench") {
-    ctx.beginPath(); ctx.moveTo(cx - 12, cy + 10); ctx.lineTo(cx + 8, cy - 8); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx + 11, cy - 11, 6, 0.6, 5.4); ctx.stroke();
+    ctx.strokeStyle = "#b9c2cc"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx - 14, cy + 11); ctx.lineTo(cx + 7, cy - 7); ctx.stroke();
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(cx + 12, cy - 11, 7.5, 0.9, 5.2); ctx.stroke();
+    TL.circle(ctx, cx - 15, cy + 12, 3.5, "#8b95a1", TL.C.ink, 1);
   } else if (id === "oil") {
-    TL.box(ctx, { x: cx - 9, y: cy - 4, w: 18, h: 15 }, TL.C.brassLight);
-    ctx.beginPath(); ctx.moveTo(cx, cy - 4); ctx.lineTo(cx + 8, cy - 14); ctx.stroke();
+    TL.box(ctx, { x: cx - 12, y: cy - 3, w: 22, h: 15 }, "#c98a2e", TL.C.ink, 1.5);
+    ctx.fillStyle = "#8a5a1e";
+    ctx.fillRect(cx - 12, cy + 6, 22, 3);
+    ctx.strokeStyle = "#c98a2e"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(cx + 4, cy - 3); ctx.lineTo(cx + 15, cy - 14); ctx.stroke();
+    TL.circle(ctx, cx + 17, cy - 8, 2.6, TL.C.brassLight); // the drop
+    TL.circle(ctx, cx - 2, cy + 4, 3, TL.C.brassLight, TL.C.ink, 1);
   } else if (id === "rope" || id === "bellrope") {
-    TL.circle(ctx, cx, cy, 11, null, TL.C.brassLight, 3);
-    TL.circle(ctx, cx, cy, 6, null, TL.C.brassLight, 2);
-    if (id === "bellrope") TL.circle(ctx, cx, cy, 2.5, TL.C.brassLight);
+    TL.circle(ctx, cx, cy, 12.5, null, "#c9a86a", 4);
+    TL.circle(ctx, cx, cy, 7.5, null, "#b08d4e", 3);
+    TL.circle(ctx, cx, cy, 3, null, "#c9a86a", 2);
+    ctx.strokeStyle = "#c9a86a"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx + 10, cy + 8); ctx.lineTo(cx + 17, cy + 13); ctx.stroke();
+    if (id === "bellrope") {
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, cy + 2);
+      ctx.quadraticCurveTo(cx - 5, cy - 5, cx, cy - 5);
+      ctx.quadraticCurveTo(cx + 5, cy - 5, cx + 5, cy + 2);
+      ctx.lineTo(cx + 6.5, cy + 4.5); ctx.lineTo(cx - 6.5, cy + 4.5);
+      ctx.closePath();
+      ctx.fillStyle = TL.C.brass; ctx.fill();
+      ctx.strokeStyle = TL.C.ink; ctx.lineWidth = 1; ctx.stroke();
+    }
   } else if (id === "chalk") {
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.6);
-    ctx.fillStyle = "#fff"; ctx.fillRect(-13, -3, 26, 6);
-    ctx.restore();
-  } else if (id === "hourhand") {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.55);
+    ctx.fillStyle = "#f4f6f8"; ctx.fillRect(-16, -3.5, 30, 7);
+    ctx.fillStyle = "#c9d2da"; ctx.fillRect(-16, 1.5, 30, 2);
     ctx.beginPath();
-    ctx.moveTo(cx - 14, cy + 8); ctx.lineTo(cx + 12, cy - 6); ctx.lineTo(cx + 14, cy + 2); ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(14, -3.5); ctx.lineTo(19, 0); ctx.lineTo(14, 3.5);
+    ctx.closePath(); ctx.fillStyle = "#f4f6f8"; ctx.fill();
+    ctx.restore();
+    TL.circle(ctx, cx - 14, cy + 9, 1.6, "rgba(244,246,248,0.7)");
+    TL.circle(ctx, cx - 9, cy + 11, 1.2, "rgba(244,246,248,0.55)");
+  } else if (id === "hourhand") {
+    ctx.fillStyle = TL.C.brassLight;
+    ctx.beginPath();
+    ctx.moveTo(cx - 16, cy + 9); ctx.lineTo(cx + 13, cy - 7); ctx.lineTo(cx + 17, cy + 2);
+    ctx.lineTo(cx - 6, cy + 9); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = TL.C.ink; ctx.lineWidth = 1.5; ctx.stroke();
+    TL.circle(ctx, cx - 12, cy + 7, 4, TL.C.brass, TL.C.ink, 1.5);
   }
   ctx.restore();
 };
 
 TL.drawHud = function (ctx, s, meta) {
-  TL.box(ctx, TL.R.hudBar, TL.C.teakDark);
+  TL.box(ctx, TL.R.hudBar, TL.C.hudTeal);
   TL.text(ctx, "GEARHOUSE", TL.R.title.x + 4, 22, 26, TL.C.brassLight, "left");
   TL.text(ctx, "3 LOCKS · 24 SHIFTS · 9 CLUES", TL.R.title.x + 4, 43, 12, TL.C.cream, "left");
 
@@ -70,8 +103,8 @@ TL.drawHud = function (ctx, s, meta) {
       b < lvl ? TL.C.amber : TL.C.iron, TL.C.ink, 1);
   }
 
-  TL.drawGear(ctx, TL.R.gears.x + 14, 29, 9, s.t);
-  TL.text(ctx, "GEARS " + s.gears + "/3", TL.R.gears.x + 60, 29, 14, TL.C.cream, "center");
+  TL.drawGear(ctx, TL.R.gears.x + 11, 29, 8, s.t);
+  TL.text(ctx, "GEARS " + s.gears + "/3", TL.R.gears.x + 26, 29, 13, TL.C.cream, "left");
 
   var at = TL.R.alertTag;
   if (!s.locks.C && left <= 90 && s.phase === "play") {
@@ -93,7 +126,7 @@ TL.drawHud = function (ctx, s, meta) {
     TL.text(ctx, s.toast.text, TL.R.toast.x + TL.R.toast.w / 2, TL.R.toast.y + 15, 13, TL.C.ink, "center");
   }
 
-  TL.box(ctx, TL.R.bottomStrip, TL.C.teakDark);
+  TL.box(ctx, TL.R.bottomStrip, TL.C.hudTeal);
   TL.text(ctx, s.msg, TL.R.msgLine.x + 2, TL.R.msgLine.y + 7, 12.5, TL.C.cream, "left");
   for (var k = 0; k < 8; k++) {
     var slot = TL.invSlot(k);
