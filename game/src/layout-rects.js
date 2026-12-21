@@ -39,9 +39,25 @@ TL.R = {
   shelfTop:    { x: 196,  y: 146, w: 110,  h: 10 },
   shelfMid:    { x: 196,  y: 206, w: 110,  h: 10 },
   shelfLow:    { x: 196,  y: 296, w: 110,  h: 10 },
-  sweptTag:    { x: 104,  y: 322, w: 196,  h: 24 },
+  sweptTag:    { x: 104,  y: 322, w: 188,  h: 24 },
   sweptTag2:   { x: 282,  y: 286, w: 196,  h: 24 },
   holdBox:     { x: 700,  y: 268, w: 116,  h: 40 },
+
+  // Scenery (v2.1 world-richness pass): background layers + wall props. Every
+  // prop rect sits in a verified free gap; test-rects pairs each prop against
+  // every labeled panel. wallBg/floorBg are full-bleed background layers and
+  // are boundary-checked instead (panels are drawn on top of them).
+  wallBg:      { x: 0,    y: 58,  w: 1280, h: 342 },
+  floorBg:     { x: 0,    y: 360, w: 1280, h: 40 },
+  windowRound: { x: 658,  y: 108, w: 84,   h: 84 },
+  painting:    { x: 954,  y: 84,  w: 84,   h: 52 },
+  bookshelf:   { x: 330,  y: 178, w: 108,  h: 100 },
+  lamp:        { x: 676,  y: 60,  w: 48,   h: 34 },
+  gearTrain:   { x: 556,  y: 214, w: 144,  h: 132 },
+  plant:       { x: 76,   y: 348, w: 34,   h: 52 },
+  benchBooks:  { x: 394,  y: 338, w: 26,   h: 22 },
+  keyRack:     { x: 980,  y: 256, w: 40,   h: 64 },
+  rug:         { x: 552,  y: 376, w: 146,  h: 22 },
 
   bottomStrip: { x: 0,    y: 400, w: 1280, h: 80 },
   msgLine:     { x: 12,   y: 402, w: 812,  h: 14 },
