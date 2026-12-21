@@ -21,7 +21,7 @@ TL.drawCasebook = function (ctx, s, meta) {
   ctx.fillStyle = "rgba(20,12,6,0.85)";
   ctx.fillRect(0, 58, TL.W, TL.H - 58);
   var ov = TL.R.casebookOverlay;
-  TL.box(ctx, ov, TL.C.teakDark, TL.C.brass, 3);
+  TL.box(ctx, ov, TL.C.hudTeal, TL.C.brass, 3);
   TL.text(ctx, "CASEBOOK — 24 SHIFTS · 9 NAMED CLUES · 8-SLOT KIT", ov.x + ov.w / 2, ov.y + 24, 23, TL.C.brassLight, "center");
   TL.text(ctx, meta.solverOk + "/24 SHIFTS SOLVER-VERIFIED SOLVABLE", ov.x + ov.w / 2, ov.y + 48, 15, TL.C.green, "center");
 
@@ -80,7 +80,7 @@ TL.drawEndPanel = function (ctx, s, meta) {
   ctx.fillStyle = "rgba(20,12,6,0.78)";
   ctx.fillRect(0, 58, TL.W, TL.FLOOR_Y - 58);
   var r = { x: 340, y: 120, w: 600, h: 230 };
-  TL.box(ctx, r, TL.C.teakDark, TL.C.brass, 3);
+  TL.box(ctx, r, TL.C.hudTeal, TL.C.brass, 3);
   if (s.phase === "won") {
     TL.text(ctx, "ESCAPED — SHIFT " + (s.gen.index + 1) + " CLEAR", r.x + 300, r.y + 44, 26, TL.C.green, "center");
     TL.text(ctx, "Time left " + TL.fmtTime(TL.timeLeft(s)) + " · Gears " + s.gears + "/3 · Score " + s.score,
