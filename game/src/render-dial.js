@@ -8,12 +8,10 @@ TL.drawDialOverlay = function (ctx, s, meta) {
   ctx.fillStyle = "rgba(20,12,6,0.72)";
   ctx.fillRect(0, 58, TL.W, TL.FLOOR_Y - 58);
   var ov = TL.R.dialOverlay;
-  TL.box(ctx, ov, TL.C.teakDark, TL.C.brass, 3);
+  TL.box(ctx, ov, TL.C.hudTeal, TL.C.brass, 3);
   TL.text(ctx, "LOCK B — THE DIAL", ov.x + ov.w / 2, ov.y + 20, 24, TL.C.brassLight, "center");
 
-  TL.drawAlmanac(ctx, s, TL.R.dialCalPanel, true);
-  TL.text(ctx, "THE CLUE HIDES IN PLAIN SIGHT", TL.R.dialCalPanel.x + TL.R.dialCalPanel.w / 2,
-    TL.R.dialCalPanel.y + TL.R.dialCalPanel.h + 2, 13, TL.C.cream, "center");
+  TL.drawAlmanac(ctx, s, TL.R.dialCalPanel, true); // clue line sits inside the panel
 
   var p = TL.R.dialPanel;
   TL.box(ctx, p, TL.C.iron, s.keypadError > 0 ? TL.C.red : TL.C.ironLight, 3);
