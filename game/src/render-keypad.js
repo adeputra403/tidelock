@@ -7,7 +7,7 @@ TL.drawKeypadOverlay = function (ctx, s, meta) {
   ctx.fillStyle = "rgba(20,12,6,0.72)";
   ctx.fillRect(0, 58, TL.W, TL.FLOOR_Y - 58);
   var ov = TL.R.keypadOverlay;
-  TL.box(ctx, ov, TL.C.teakDark, TL.C.brass, 3);
+  TL.box(ctx, ov, TL.C.hudTeal, TL.C.brass, 3);
   TL.text(ctx, "LOCK C — THE KEYPAD", ov.x + ov.w / 2, ov.y + 24, 24, TL.C.brassLight, "center");
   TL.text(ctx, "READ THE YEARS ON THE BELLS — OLDEST FIRST", ov.x + ov.w / 2, ov.y + 48, 14, TL.C.cream, "center");
 
