@@ -4,16 +4,16 @@
 // state functions play uses, so every frame is the game itself, staged.
 var TL = window.TL || (window.TL = {});
 
-TL.stageBase = function (shifts, proofs) {
+TL.stageBase = function (shifts, proofs, shiftIdx) {
   var meta = TL.newMeta();
   meta.solverOk = proofs.filter(function (p) { return p.ok; }).length;
-  var s = TL.newShiftState(shifts[0]);
+  var s = TL.newShiftState(shifts[shiftIdx || 0]);
   s.t = 12.4;
   return { s: s, meta: meta };
 };
 
 TL.stageShot = function (name, shifts, proofs) {
-  var base = TL.stageBase(shifts, proofs);
+  var base = TL.stageBase(shifts, proofs, name === "casebook" ? 5 : 0);
   var s = base.s, meta = base.meta;
   TL.stagedGlow = null;
 
@@ -57,7 +57,8 @@ TL.stageShot = function (name, shifts, proofs) {
     TL.setMsg(s, "LAST BELL. One lock left — the keypad seals at 0:43.");
     meta.clues = { 0: true, 1: true, 2: true, 4: true, 5: true, 6: true };
   } else if (name === "casebook") {
-    s.elapsed = 40;
+    s.elapsed = 40;                       // shift 6 in progress: HUD matches the ladder
+    s.locks.A = true;
     for (var i = 0; i < 5; i++) meta.done[i] = { timeLeft: 150 + i * 17, gears: 2, score: 1800 + i * 120 };
     meta.bestTimeLeft = 218;
     meta.totalGears = 9;
