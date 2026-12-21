@@ -1,79 +1,103 @@
-// The screenshot scenes behind ?shot=start|play|end. Each one plays the real rules forward from a
-// fresh world for a fixed number of steps, steered by a simple autopilot (look ahead each way the
-// paddle could move, keep clear of blocks, chase the lowest coin when that is safe), so the frame
-// is what a short game really looks like and the same seed always gives the same frame.
-import { FIELD, PLAYER, STEP } from './config.js';
-import { EVENT_OVER, KIND_BLOCK } from './world.js';
-import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
+// FILE: shots.js
+// Screenshot staging behind ?shot=hero|dial|flood|casebook and the worst-case
+// frames ?shot=w1|w2|w3. Each scene builds a real game state through the same
+// state functions play uses, so every frame is the game itself, staged.
+var TL = window.TL || (window.TL = {});
 
-const START_SECONDS = 5;
-const PLAY_SECONDS = 26;
-const END_LIMIT_SECONDS = 600;
-/**
- * How far ahead, in seconds, the autopilot checks each way it could move: the play scene's pilot
- * looks well ahead and keeps all its lives; the end scene's looks only a moment ahead, so it is
- * caught out once the blocks speed up, as a hurried player is.
- */
-const HORIZON_PLAY = 0.7;
-const HORIZON_END = 0.25;
-const SAMPLE = 1 / 30;
-const DIRECTIONS = [0, -1, 1];
-/** Extra room, each side, it keeps between the paddle and a block. */
-const MARGIN = 10;
+TL.stageBase = function (shifts, proofs) {
+  var meta = TL.newMeta();
+  meta.solverOk = proofs.filter(function (p) { return p.ok; }).length;
+  var s = TL.newShiftState(shifts[0]);
+  s.t = 12.4;
+  return { s: s, meta: meta };
+};
 
-/** Seconds until moving in `direction` (-1, 0, 1) runs the paddle into a block; Infinity when it never does. */
-function timeToHit(state, direction, horizon) {
-  const player = state.player;
-  for (let t = SAMPLE; t <= horizon; t += SAMPLE) {
-    const x = Math.min(FIELD.width - player.width, Math.max(0, player.x + direction * PLAYER.speed * t));
-    for (let index = 0; index < state.items.length; index += 1) {
-      const item = state.items[index];
-      if (!item.active || item.kind !== KIND_BLOCK) continue;
-      const y = item.y + item.speed * t;
-      if (y + item.height > player.y && y < player.y + player.height && item.x < x + player.width + MARGIN && item.x + item.width > x - MARGIN) return t;
-    }
-  }
-  return Infinity;
-}
+TL.stageShot = function (name, shifts, proofs) {
+  var base = TL.stageBase(shifts, proofs);
+  var s = base.s, meta = base.meta;
+  TL.stagedGlow = null;
 
-/** Of the safe ways to move, the one toward the lowest coin (or the centre); else the one that is hit last. */
-function autopilot(state, horizon) {
-  const player = state.player;
-  let coin = null;
-  for (let index = 0; index < state.items.length; index += 1) {
-    const item = state.items[index];
-    if (item.active && item.kind !== KIND_BLOCK && (coin === null || item.y > coin.y)) coin = item;
+  if (name === "hero") {
+    s.elapsed = 12;                       // FINAL BELL 05:48, sweep 2/4
+    s.locks.A = true;
+    s.dialWound = true;
+    s.dial = [3, 5, 0];
+    s.inventory = ["wrench", "oil", "rope", "chalk"];
+    s.selected = 0;
+    s.gears = 1;
+    s.gearSpots = { crate: true };
+    s.searched = { chest: true, toolbox: true, crate: true };
+    s.highlight = "almanac";              // Tick stares at the next clue
+    TL.stagedGlow = "dial";               // Lock B is the live target
+    TL.setMsg(s, "Lock A is open. Tick stares at the almanac — the dial wants its red circles.");
+    meta.clues = { 0: true, 4: true, 6: true };
+  } else if (name === "dial") {
+    s.elapsed = 96;
+    s.locks.A = true;
+    s.dialWound = true;
+    s.dial = s.gen.dialCode.slice();
+    s.locks.B = true;
+    s.inventory = ["wrench", "oil", "rope"];
+    s.gears = 2;
+    s.gearSpots = { crate: true, toolbox: true };
+    s.overlay = "dial";
+    TL.setMsg(s, "3-5-2. The almanac's red circles turn the dial — Lock B is open.");
+    meta.clues = { 0: true, 4: true, 5: true, 6: true };
+  } else if (name === "flood") {
+    s.elapsed = 288;                      // FINAL BELL 01:12, sweep 4/4
+    s.locks.A = true;
+    s.locks.B = true;
+    s.dialWound = true;
+    s.dial = s.gen.dialCode.slice();
+    s.inventory = ["wrench", "oil", "rope", "chalk", "hourhand"];
+    s.gears = 2;
+    s.gearSpots = { crate: true, toolbox: true };
+    s.hold = 21;
+    s.highlight = "keypad";
+    TL.setMsg(s, "LAST BELL. One lock left — the keypad seals at 0:43.");
+    meta.clues = { 0: true, 1: true, 2: true, 4: true, 5: true, 6: true };
+  } else if (name === "casebook") {
+    s.elapsed = 40;
+    for (var i = 0; i < 5; i++) meta.done[i] = { timeLeft: 150 + i * 17, gears: 2, score: 1800 + i * 120 };
+    meta.bestTimeLeft = 218;
+    meta.totalGears = 9;
+    meta.clues = { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true };
+    s.overlay = "casebook";
+    TL.setMsg(s, "The casebook: every shift, clue and badge the tower has taught you.");
+  } else if (name === "w1") {
+    s.elapsed = 12;
+    s.locks.A = true;
+    s.dialWound = false;
+    s.inventory = ["wkey", "windkey", "wrench", "oil", "rope", "chalk", "hourhand", "bellrope"];
+    s.selected = 1;                       // longest tooltip: wax-sealed winding key
+    s.gears = 3;
+    s.highlight = "dial";
+    TL.setMsg(s, "Worst case W1: full 8/8 kit, longest tooltip active.");
+  } else if (name === "w2") {
+    s.elapsed = 288;
+    s.locks.A = true;
+    s.locks.B = true;
+    s.dialWound = true;
+    s.dial = s.gen.dialCode.slice();
+    s.inventory = ["wrench", "oil", "rope", "chalk"];
+    s.gears = 1;
+    s.hold = 21;
+    s.highlight = "keypad";
+    TL.setMsg(s, "Worst case W2: sweep 4/4, all swept tags, banner and HOLD together.");
+  } else if (name === "w3") {
+    s.elapsed = 200;
+    s.locks.A = true;
+    s.locks.B = true;
+    s.dialWound = true;
+    s.dial = s.gen.dialCode.slice();
+    s.inventory = ["wrench", "oil", "rope"];
+    s.leverUsed = true;
+    s.overlay = "keypad";
+    s.keypadEntry = "";
+    s.keypadError = 1.4;                  // red WRONG CODE feedback
+    s.highlight = "bells";
+    TL.setMsg(s, "Worst case W3: wrong keypad code, lever spent, Tick staring.");
   }
-  const target = coin === null ? FIELD.width / 2 : coin.x + coin.width / 2;
-  const centre = player.x + player.width / 2;
-  const wanted = target > centre + 8 ? 1 : target < centre - 8 ? -1 : 0;
-  let best = wanted;
-  let bestTime = timeToHit(state, wanted, horizon);
-  for (let index = 0; index < DIRECTIONS.length && bestTime !== Infinity; index += 1) {
-    const time = timeToHit(state, DIRECTIONS[index], horizon);
-    if (time > bestTime) {
-      bestTime = time;
-      best = DIRECTIONS[index];
-    }
-  }
-  return best;
-}
-
-/**
- * Set `world` to the named scene (start, play or end; any other name is start) and return the
- * screen to draw over it and the best score to show.
- */
-export function stageShot(name, world) {
-  world.reset();
-  if (name !== 'play' && name !== 'end') {
-    for (let index = 0; index < START_SECONDS / STEP; index += 1) world.step(STEP, 0, true);
-    return { screen: SCREEN_TITLE, best: 0 };
-  }
-  const limit = name === 'end' ? END_LIMIT_SECONDS : PLAY_SECONDS;
-  const horizon = name === 'end' ? HORIZON_END : HORIZON_PLAY;
-  for (let index = 0; index < limit / STEP; index += 1) {
-    if (world.step(STEP, autopilot(world.state, horizon), false) & EVENT_OVER) break;
-  }
-  const over = world.state.lives === 0;
-  return { screen: over ? SCREEN_OVER : SCREEN_PLAY, best: world.state.score };
-}
+  s.msgT = 99;
+  return base;
+};
