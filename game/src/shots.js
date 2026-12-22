@@ -8,7 +8,7 @@ TL.stageBase = function (shifts, proofs, shiftIdx) {
   var meta = TL.newMeta();
   meta.solverOk = proofs.filter(function (p) { return p.ok; }).length;
   var s = TL.newShiftState(shifts[shiftIdx || 0]);
-  s.t = 12.4;
+  s.t = 10.1;                     // pendulum mid-sweep, crossing the clock
   return { s: s, meta: meta };
 };
 
@@ -23,14 +23,14 @@ TL.stageShot = function (name, shifts, proofs) {
     s.dialWound = true;
     s.dial = [3, 5, 0];
     s.inventory = ["wrench", "oil", "rope", "chalk"];
-    s.selected = 0;
+    s.selected = null;                    // forecast stays visible in the chain strip
     s.gears = 1;
     s.gearSpots = { crate: true };
     s.searched = { chest: true, toolbox: true, crate: true };
     s.highlight = "almanac";              // Tick stares at the next clue
     TL.stagedGlow = "dial";               // Lock B is the live target
     TL.setMsg(s, "Lock A is open. Tick stares at the almanac — the dial wants its red circles.");
-    meta.clues = { 0: true, 4: true, 6: true };
+    meta.clues = { 0: true, 4: true, 5: true, 6: true };
   } else if (name === "dial") {
     s.elapsed = 96;
     s.locks.A = true;
