@@ -60,7 +60,10 @@ TL.drawTick = function (ctx, s) {
   var cx = TL.TICK_X + 30;
   var bobY = Math.sin(s.t * 2.1) * 2;
   var top = base - 68 + bobY;          // owl stands 68 px tall: reads at 768 px
-  var body = "#3a2c1c", belly = "#c9b37e", dark = "#1d1409";
+  var body = "#5a4630", belly = "#e8cf9a", dark = "#241708";
+  // v3: Tick drawn 1.24x around his feet so he reads as a character at 768 px
+  ctx.save();
+  ctx.translate(cx, base); ctx.scale(1.24, 1.24); ctx.translate(-cx, -base);
 
   // branch perch under his feet, with two leaves
   ctx.strokeStyle = "#3d2817"; ctx.lineWidth = 6;
@@ -139,15 +142,21 @@ TL.drawTick = function (ctx, s) {
   ctx.moveTo(cx - 8, base - 4); ctx.lineTo(cx - 8, base);
   ctx.moveTo(cx + 8, base - 4); ctx.lineTo(cx + 8, base);
   ctx.stroke();
-  // name tag
-  TL.box(ctx, { x: cx - 24, y: top - 26, w: 48, h: 17 }, TL.C.brass, TL.C.ink, 2);
-  TL.text(ctx, "TICK", cx, top - 17, 12, TL.C.ink, "center");
+  ctx.restore();
+  // name tag hangs under the branch: stays clear of the HUD at high sweep
+  ctx.strokeStyle = TL.C.ink; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 20, base + 2); ctx.lineTo(cx - 20, base + 8);
+  ctx.moveTo(cx + 20, base + 2); ctx.lineTo(cx + 20, base + 8);
+  ctx.stroke();
+  TL.box(ctx, { x: cx - 30, y: base + 8, w: 60, h: 21 }, TL.C.brass, TL.C.ink, 2);
+  TL.text(ctx, "TICK", cx, base + 18.5, 15, TL.C.ink, "center");
   // gaze line to the hinted hotspot
   if (tgt) {
     ctx.save();
     ctx.strokeStyle = "rgba(242,201,107,0.75)"; ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
-    ctx.beginPath(); ctx.moveTo(cx + 10, top + 15); ctx.lineTo(tgt.x, tgt.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 12, base + (top + 15 - base) * 1.24); ctx.lineTo(tgt.x, tgt.y); ctx.stroke();
     ctx.restore();
   }
 };
