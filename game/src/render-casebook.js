@@ -23,7 +23,7 @@ TL.drawCasebook = function (ctx, s, meta) {
   var ov = TL.R.casebookOverlay;
   TL.box(ctx, ov, TL.C.hudTeal, TL.C.brass, 3);
   TL.text(ctx, "CASEBOOK — 24 SHIFTS · 9 NAMED CLUES · 8-SLOT KIT", ov.x + ov.w / 2, ov.y + 24, 23, TL.C.brassLight, "center");
-  TL.text(ctx, meta.solverOk + "/24 SHIFTS SOLVER-VERIFIED SOLVABLE", ov.x + ov.w / 2, ov.y + 48, 15, TL.C.green, "center");
+  TL.text(ctx, meta.solverOk + "/24 SHIFTS SOLVER-VERIFIED SOLVABLE", ov.x + ov.w / 2, ov.y + 48, 17, TL.C.green, "center");
 
   // shift ladder
   TL.text(ctx, "SHIFT LADDER", ov.x + 30, ov.y + 78, 16, TL.C.cream, "left");
@@ -35,7 +35,7 @@ TL.drawCasebook = function (ctx, s, meta) {
     TL.box(ctx, { x: tx, y: ty, w: 54, h: 48 }, done ? TL.C.green : (cur ? TL.C.amber : TL.C.iron),
       playable ? TL.C.brass : TL.C.ironLight, 2);
     TL.text(ctx, String(i + 1), tx + 27, ty + 18, 20, done || cur ? TL.C.ink : TL.C.cream, "center");
-    TL.text(ctx, done ? "DONE" : (cur ? "NOW" : (playable ? "OPEN" : "LOCKED")), tx + 27, ty + 37, 10,
+    TL.text(ctx, done ? "DONE" : (cur ? "NOW" : (playable ? "OPEN" : "LOCKED")), tx + 27, ty + 37, 11.5,
       done || cur ? TL.C.ink : TL.C.cream, "center");
     if (playable) TL.buttons.push({ id: "playShift", data: i, rect: { x: tx, y: ty, w: 54, h: 48 } });
   }
@@ -47,7 +47,7 @@ TL.drawCasebook = function (ctx, s, meta) {
     var cxx = cx0 + (c % 3) * 218, cyy = ov.y + 92 + Math.floor(c / 3) * 56;
     var found = !!meta.clues[c];
     TL.box(ctx, { x: cxx, y: cyy, w: 208, h: 48 }, found ? TL.C.parchment : TL.C.iron, TL.C.brass, 2);
-    TL.text(ctx, found ? TL.CLUE_CARDS[c] : "— not yet found —", cxx + 104, cyy + 24, 13.5,
+    TL.text(ctx, found ? TL.CLUE_CARDS[c] : "— not yet found —", cxx + 104, cyy + 24, 15,
       found ? TL.C.ink : TL.C.ironLight, "center");
   }
 
@@ -57,15 +57,15 @@ TL.drawCasebook = function (ctx, s, meta) {
     var bx = ov.x + 30 + b * 196;
     var earned = TL.badgeEarned(meta, TL.BADGES[b].id);
     TL.box(ctx, { x: bx, y: ov.y + 306, w: 186, h: 52 }, earned ? TL.C.brass : "#16100c", earned ? TL.C.ink : TL.C.red, 2);
-    TL.text(ctx, TL.BADGES[b].name, bx + 93, ov.y + 324, 15, earned ? TL.C.ink : "#ff8a76", "center");
-    TL.text(ctx, earned ? "EARNED" : "LOCKED", bx + 93, ov.y + 343, 11, earned ? TL.C.ink : "#ff8a76", "center");
+    TL.text(ctx, TL.BADGES[b].name, bx + 93, ov.y + 323, 16.5, earned ? TL.C.ink : "#ff8a76", "center");
+    TL.text(ctx, earned ? "EARNED" : "LOCKED", bx + 93, ov.y + 343, 12.5, earned ? TL.C.ink : "#ff8a76", "center");
   }
 
   // ending card + stats
   var ex = ov.x + 1010;
   TL.box(ctx, { x: ex, y: ov.y + 306, w: 188, h: 52 }, TL.C.iron, TL.C.brass, 2);
-  TL.text(ctx, "ENDING: THE LAST BELL", ex + 94, ov.y + 324, 13, TL.C.brassLight, "center");
-  TL.text(ctx, "escape shift 24", ex + 94, ov.y + 343, 11, TL.C.cream, "center");
+  TL.text(ctx, "ENDING: THE LAST BELL", ex + 94, ov.y + 323, 14.5, TL.C.brassLight, "center");
+  TL.text(ctx, "escape shift 24", ex + 94, ov.y + 343, 12.5, TL.C.cream, "center");
   var doneCount = Object.keys(meta.done).length;
   TL.text(ctx, "SHIFTS DONE " + doneCount + "/24 · BEST " + TL.fmtTime(meta.bestTimeLeft) + " LEFT · GEARS " + meta.totalGears,
     ov.x + ov.w / 2, ov.y + 382, 15, TL.C.cream, "center");
