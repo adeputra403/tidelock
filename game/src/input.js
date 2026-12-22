@@ -18,7 +18,7 @@ TL.hotspots = function (s) {
     { id: "chest", rect: TL.R.chest },
     { id: "toolbox", rect: TL.R.toolbox },
     { id: "crate", rect: TL.crateRect(lvl) },
-    { id: "tick", rect: { x: TL.TICK_X - 8, y: TL.TICK_BASE[lvl] - 74, w: 92, h: 82 } }
+    { id: "tick", rect: { x: TL.TICK_X - 60, y: TL.TICK_BASE[lvl] - 148, w: 120, h: 182 } }
   ];
 };
 
